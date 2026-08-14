@@ -109,18 +109,18 @@ MODEL_NAME = "gemini-3.5-flash-lite"
 # ── Breed lists per species ───────────────────────────────────────────────────
 BREEDS: dict[str, list[str]] = {
     "Dog": [
-        "Mixed / Unknown", "German Shepherd", "Golden Retriever", "Labrador Retriever",
+        "German Shepherd", "Golden Retriever", "Labrador Retriever",
         "Husky", "Doberman", "Beagle", "Bulldog", "Poodle", "Chihuahua",
-        "Rottweiler", "Shih Tzu", "Dachshund", "Boxer", "Pomeranian", "Other",
+        "Rottweiler", "Shih Tzu", "Dachshund", "Boxer", "Pomeranian", "Other","Mixed / Unknown",
     ],
     "Cat": [
-        "Mixed / Unknown", "Persian", "Maine Coon", "Siamese", "Bengal",
-        "Ragdoll", "British Shorthair", "Sphynx", "Abyssinian", "Scottish Fold", "Other",
+        "Persian", "Maine Coon", "Siamese", "Bengal",
+        "Ragdoll", "British Shorthair", "Sphynx", "Abyssinian", "Scottish Fold", "Other","Mixed / Unknown"
     ],
-    "Rabbit": ["Mixed / Unknown", "Holland Lop", "Lionhead", "Rex", "Dutch", "Angora", "Other"],
-    "Bird": ["Mixed / Unknown", "Budgerigar", "Cockatiel", "African Grey", "Macaw", "Conure", "Other"],
-    "Hamster / Guinea Pig": ["Mixed / Unknown", "Syrian Hamster", "Dwarf Hamster", "Guinea Pig", "Other"],
-    "Reptile": ["Mixed / Unknown", "Bearded Dragon", "Leopard Gecko", "Ball Python", "Tortoise", "Other"],
+    "Rabbit": ["Holland Lop", "Lionhead", "Rex", "Dutch", "Angora", "Other","Mixed / Unknown"],
+    "Bird": [, "Budgerigar", "Cockatiel", "African Grey", "Macaw", "Conure", "Other","Mixed / Unknown"],
+    "Hamster / Guinea Pig": ["Mixed / Unknown", "Syrian Hamster", "Dwarf Hamster", "Guinea Pig", "Other","Mixed / Unknown"],
+    "Reptile": ["Bearded Dragon", "Leopard Gecko", "Ball Python", "Tortoise", "Other","Mixed / Unknown"],
     "Other": ["Not listed / Unknown"],
 }
 
