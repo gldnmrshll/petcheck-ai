@@ -295,6 +295,14 @@ with st.sidebar:
 # ═════════════════════════════════════════════════════════════════════════════
 st.title("🐾 PetCheck")
 st.markdown("Your AI-powered pet symptom checker. Describe what's wrong and get instant triage guidance.")
+st.markdown(
+    '<p style="color:#cc0000; font-weight:700; font-size:0.95rem; margin-top:4px;">'
+    "⚠️ DISCLAIMER: PetCheck does NOT replace professional veterinary care. "
+    "This AI-generated guidance is for informational purposes only. "
+    "Always consult a licensed veterinarian for medical advice, diagnosis, or treatment of your pet."
+    "</p>",
+    unsafe_allow_html=True,
+)
 st.divider()
 
 # Block if API key is missing
@@ -413,14 +421,4 @@ else:
         with st.expander(label):
             render_result(entry["result"])
 
-# ── Bottom disclaimer ─────────────────────────────────────────────────────────
-st.divider()
-st.markdown(
-    '<div class="disclaimer-box">'
-    "⚠️ <strong>DISCLAIMER:</strong> PetCheck is a prototype tool and does <strong>NOT</strong> "
-    "replace professional veterinary care. This AI-generated guidance is for informational "
-    "purposes only. Always consult a licensed veterinarian for medical advice, diagnosis, "
-    "or treatment of your pet."
-    "</div>",
-    unsafe_allow_html=True,
-)
+# ── Bottom disclaimer removed — moved to top of page ─────────────────────────
