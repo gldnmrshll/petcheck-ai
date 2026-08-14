@@ -1,0 +1,8 @@
+# Secrets — never commit this
+.streamlit/secrets.toml
+
+# Runtime files
+petcheck_history.json
+__pycache__/
+*.pyc
+.env
