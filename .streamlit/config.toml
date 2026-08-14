@@ -1,0 +1,9 @@
+[theme]
+# ── Colours ──────────────────────────────────────────────────────────────────
+primaryColor        = "#2d6a4f"   # buttons, links, active elements
+backgroundColor     = "#f8faf8"   # main page background
+secondaryBackgroundColor = "#e8f0e9"  # sidebar + input fields
+textColor           = "#1a2e22"   # all body text
+
+# ── Font ─────────────────────────────────────────────────────────────────────
+font = "sans serif"

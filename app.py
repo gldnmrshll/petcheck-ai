@@ -20,10 +20,92 @@ from google.genai import types
 
 # ── Page config — must be first ───────────────────────────────────────────────
 st.set_page_config(
-    page_title="PetCheck",
+    page_title="PetCheck — AI Pet Symptom Checker",
     page_icon="🐾",
     layout="centered",
     initial_sidebar_state="expanded",
+)
+
+# ── UI customisation ──────────────────────────────────────────────────────────
+# To change colours/font edit .streamlit/config.toml
+# Fine-grained overrides live here
+st.markdown(
+    """
+    <style>
+    /* ── Page width ── */
+    .block-container { max-width: 780px; padding-top: 1.8rem; padding-bottom: 2rem; }
+
+    /* ── Main title ── */
+    h1 { font-size: 2.4rem !important; font-weight: 800 !important; letter-spacing: -0.5px; }
+
+    /* ── Section subheadings ── */
+    h2, h3 { font-weight: 700 !important; }
+
+    /* ── Primary button ── */
+    div.stButton > button[kind="primary"],
+    div.stFormSubmitButton > button[kind="primary"] {
+        background-color: #2d6a4f !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 8px !important;
+        font-size: 1rem !important;
+        font-weight: 600 !important;
+        padding: 0.6rem 1.2rem !important;
+        transition: background-color 0.2s ease;
+    }
+    div.stButton > button[kind="primary"]:hover,
+    div.stFormSubmitButton > button[kind="primary"]:hover {
+        background-color: #1b4332 !important;
+    }
+
+    /* ── Secondary / ghost buttons ── */
+    div.stButton > button[kind="secondary"] {
+        border-radius: 8px !important;
+        font-weight: 500 !important;
+    }
+
+    /* ── Input fields ── */
+    input, textarea, [data-baseweb="select"] {
+        border-radius: 6px !important;
+    }
+
+    /* ── Bordered containers (result cards) ── */
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        border-radius: 10px !important;
+        border-color: #c8d8c9 !important;
+    }
+
+    /* ── st.info box ── */
+    [data-testid="stNotificationContentInfo"] {
+        background-color: #eaf4ed !important;
+        border-left-color: #2d6a4f !important;
+    }
+
+    /* ── st.error box ── */
+    [data-testid="stNotificationContentError"] {
+        border-radius: 8px !important;
+    }
+
+    /* ── Sidebar title ── */
+    [data-testid="stSidebar"] h1 { font-size: 1.4rem !important; }
+
+    /* ── Bottom disclaimer ── */
+    .disclaimer-box {
+        background-color: #fff8e1;
+        border: 1.5px solid #f9a825;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-top: 8px;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: #4a3800;
+    }
+
+    /* ── Hide Streamlit footer ── */
+    footer { visibility: hidden; }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
 # ── API key — from secrets only, never entered in the UI ─────────────────────
@@ -203,13 +285,16 @@ with st.sidebar:
         "that need immediate vet attention."
     )
     st.divider()
+    st.markdown("🩺 **Supported animals**")
+    st.caption("Dogs · Cats · Rabbits · Birds · Hamsters · Reptiles")
+    st.divider()
     st.caption("PetCheck does not replace a licensed veterinarian. Always consult a vet before giving any medication.")
 
 # ═════════════════════════════════════════════════════════════════════════════
 #  MAIN PAGE
 # ═════════════════════════════════════════════════════════════════════════════
 st.title("🐾 PetCheck")
-st.caption("Symptom notes — not a vet, just a head start.")
+st.markdown("Your AI-powered pet symptom checker. Describe what's wrong and get instant triage guidance.")
 st.divider()
 
 # Block if API key is missing
@@ -331,8 +416,11 @@ else:
 # ── Bottom disclaimer ─────────────────────────────────────────────────────────
 st.divider()
 st.markdown(
-    "**⚠️ DISCLAIMER: PetCheck is a prototype tool and does NOT replace professional "
-    "veterinary care. This AI-generated guidance is for informational purposes only. "
-    "Always consult a licensed veterinarian for medical advice, diagnosis, or treatment "
-    "of your pet.**"
+    '<div class="disclaimer-box">'
+    "⚠️ <strong>DISCLAIMER:</strong> PetCheck is a prototype tool and does <strong>NOT</strong> "
+    "replace professional veterinary care. This AI-generated guidance is for informational "
+    "purposes only. Always consult a licensed veterinarian for medical advice, diagnosis, "
+    "or treatment of your pet."
+    "</div>",
+    unsafe_allow_html=True,
 )
