@@ -281,6 +281,11 @@ with st.sidebar:
 # ═════════════════════════════════════════════════════════════════════════════
 st.title("🐾 PetCheck")
 st.caption("Symptom notes — not a vet, just a head start.")
+st.error(
+    "⚠️ DISCLAIMER: PetCheck does NOT replace professional veterinary care. "
+    "This AI-generated guidance is for informational purposes only. "
+    "Always consult a licensed veterinarian for medical advice, diagnosis, or treatment of your pet."
+)
 st.divider()
 
 # Block if API key is missing
