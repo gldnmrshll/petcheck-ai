@@ -119,7 +119,7 @@ BREEDS: dict[str, list[str]] = {
     ],
     "Rabbit": ["Holland Lop", "Lionhead", "Rex", "Dutch", "Angora", "Other","Mixed / Unknown"],
     "Bird": ["Budgerigar", "Cockatiel", "African Grey", "Macaw", "Conure", "Other","Mixed / Unknown"],
-    "Hamster / Guinea Pig": ["Mixed / Unknown", "Syrian Hamster", "Dwarf Hamster", "Guinea Pig", "Other","Mixed / Unknown"],
+    "Hamster / Guinea Pig": ["Mixed / Unknown", "Syrian Hamster", "Dwarf Hamster", "Guinea Pig", "Other"],
     "Reptile": ["Bearded Dragon", "Leopard Gecko", "Ball Python", "Tortoise", "Other","Mixed / Unknown"],
     "Other": ["Not listed / Unknown"],
 }
@@ -250,12 +250,6 @@ def render_result(data: dict):
         for item in data.get("redFlags", []):
             st.markdown(f"! {item}")
 
-    st.info(
-        "**Disclaimer:** This is AI-generated guidance for informational purposes only. "
-        "It is not a substitute for professional veterinary advice or diagnosis. "
-        "Never give any medication without a vet's sign-off."
-    )
-
 
 # ═════════════════════════════════════════════════════════════════════════════
 #  SIDEBAR
@@ -313,7 +307,7 @@ with st.form("intake", border=True):
 
     col3, col4 = st.columns(2)
     # Breed list updates based on the selected species
-    breed = col3.selectbox("Breed *", BREEDS.get(species, ["e.g German Shepard"]))
+    breed = col3.selectbox("Breed *", BREEDS.get(species, ["German Shepard"]) placeholder="e.g German Sherpard")
     age = col4.text_input("Age *", placeholder="e.g. 3 years")
 
     duration = st.text_input(
@@ -404,11 +398,4 @@ else:
         with st.expander(label):
             render_result(entry["result"])
 
-# ── Bottom disclaimer ─────────────────────────────────────────────────────────
-st.divider()
-st.markdown(
-    "**⚠️ DISCLAIMER: PetCheck is a prototype tool and does NOT replace professional "
-    "veterinary care. This AI-generated guidance is for informational purposes only. "
-    "Always consult a licensed veterinarian for medical advice, diagnosis, or treatment "
-    "of your pet.**"
-)
+# ── Bottom disclaimer removed — shown at top of page only ────────────────────
