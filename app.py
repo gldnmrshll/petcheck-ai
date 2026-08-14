@@ -308,7 +308,7 @@ with st.form("intake", border=True):
 
     col3, col4 = st.columns(2)
     # Breed list updates based on the selected species
-    breed = col3.selectbox("Breed *", BREEDS.get(species, ["Other"]))
+    breed = col3.selectbox("Breed *", BREEDS.get(species, ["e.g German Shepard"]))
     age = col4.text_input("Age *", placeholder="e.g. 3 years")
 
     duration = st.text_input(
