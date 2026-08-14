@@ -118,7 +118,7 @@ BREEDS: dict[str, list[str]] = {
         "Ragdoll", "British Shorthair", "Sphynx", "Abyssinian", "Scottish Fold", "Other","Mixed / Unknown"
     ],
     "Rabbit": ["Holland Lop", "Lionhead", "Rex", "Dutch", "Angora", "Other","Mixed / Unknown"],
-    "Bird": [, "Budgerigar", "Cockatiel", "African Grey", "Macaw", "Conure", "Other","Mixed / Unknown"],
+    "Bird": ["Budgerigar", "Cockatiel", "African Grey", "Macaw", "Conure", "Other","Mixed / Unknown"],
     "Hamster / Guinea Pig": ["Mixed / Unknown", "Syrian Hamster", "Dwarf Hamster", "Guinea Pig", "Other","Mixed / Unknown"],
     "Reptile": ["Bearded Dragon", "Leopard Gecko", "Ball Python", "Tortoise", "Other","Mixed / Unknown"],
     "Other": ["Not listed / Unknown"],
