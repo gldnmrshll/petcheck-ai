@@ -13,6 +13,7 @@ import json
 import os
 from datetime import datetime
 from pathlib import Path
+from typing import Optional
 
 import streamlit as st
 from google import genai
@@ -88,18 +89,6 @@ st.markdown(
 
     /* ── Sidebar title ── */
     [data-testid="stSidebar"] h1 { font-size: 1.4rem !important; }
-
-    /* ── Bottom disclaimer ── */
-    .disclaimer-box {
-        background-color: #fff8e1;
-        border: 1.5px solid #f9a825;
-        border-radius: 10px;
-        padding: 14px 18px;
-        margin-top: 8px;
-        font-size: 0.9rem;
-        line-height: 1.6;
-        color: #4a3800;
-    }
 
     /* ── Hide Streamlit footer ── */
     footer { visibility: hidden; }
@@ -195,7 +184,7 @@ def add_to_history(payload: dict, result: dict):
 
 
 # ── Gemini call ───────────────────────────────────────────────────────────────
-def check_symptoms(payload: dict, image_bytes: bytes | None = None, image_mime: str | None = None) -> dict:
+def check_symptoms(payload: dict, image_bytes: Optional[bytes] = None, image_mime: Optional[str] = None) -> dict:
     client = genai.Client(api_key=GEMINI_API_KEY)
 
     user_text = (
@@ -285,24 +274,13 @@ with st.sidebar:
         "that need immediate vet attention."
     )
     st.divider()
-    st.markdown("🩺 **Supported animals**")
-    st.caption("Dogs · Cats · Rabbits · Birds · Hamsters · Reptiles")
-    st.divider()
     st.caption("PetCheck does not replace a licensed veterinarian. Always consult a vet before giving any medication.")
 
 # ═════════════════════════════════════════════════════════════════════════════
 #  MAIN PAGE
 # ═════════════════════════════════════════════════════════════════════════════
 st.title("🐾 PetCheck")
-st.markdown("Your AI-powered pet symptom checker. Describe what's wrong and get instant triage guidance.")
-st.markdown(
-    '<p style="color:#cc0000; font-weight:700; font-size:0.95rem; margin-top:4px;">'
-    "⚠️ DISCLAIMER: PetCheck does NOT replace professional veterinary care. "
-    "This AI-generated guidance is for informational purposes only. "
-    "Always consult a licensed veterinarian for medical advice, diagnosis, or treatment of your pet."
-    "</p>",
-    unsafe_allow_html=True,
-)
+st.caption("Symptom notes — not a vet, just a head start.")
 st.divider()
 
 # Block if API key is missing
@@ -421,4 +399,11 @@ else:
         with st.expander(label):
             render_result(entry["result"])
 
-# ── Bottom disclaimer removed — moved to top of page ─────────────────────────
+# ── Bottom disclaimer ─────────────────────────────────────────────────────────
+st.divider()
+st.markdown(
+    "**⚠️ DISCLAIMER: PetCheck is a prototype tool and does NOT replace professional "
+    "veterinary care. This AI-generated guidance is for informational purposes only. "
+    "Always consult a licensed veterinarian for medical advice, diagnosis, or treatment "
+    "of your pet.**"
+)
