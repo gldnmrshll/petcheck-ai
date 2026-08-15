@@ -28,40 +28,43 @@ st.set_page_config(
 )
 
 # ── UI customisation ──────────────────────────────────────────────────────────
+# To change the background, replace the URL below with any Unsplash image URL
 # To change colours/font edit .streamlit/config.toml
-# Fine-grained overrides live here
+
+BG_URL = "https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1920&q=80"
+
 st.markdown(
-    """
+    f"""
     <style>
     /* ── Page width ── */
-    .block-container { max-width: 780px; padding-top: 1.8rem; padding-bottom: 2rem; }
+    .block-container {{ max-width: 780px; padding-top: 1.8rem; padding-bottom: 2rem; }}
 
     /* ── Background image ── */
-    [data-testid="stAppViewContainer"] {
-        background-image: url("https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1920&q=80");
+    [data-testid="stAppViewContainer"] {{
+        background-image: url("{BG_URL}");
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
-    }
-    /* Semi-transparent overlay so text stays readable */
-    [data-testid="stAppViewContainer"] > div:first-child {
-        background: rgba(255, 255, 255, 0.88);
+    }}
+    /* 50% white overlay so text stays readable */
+    [data-testid="stAppViewContainer"] > div:first-child {{
+        background: rgba(255, 255, 255, 0.50);
         min-height: 100vh;
-    }
-    /* Sidebar background */
-    [data-testid="stSidebar"] {
-        background: rgba(232, 240, 233, 0.97) !important;
-    }
+    }}
+    /* Sidebar */
+    [data-testid="stSidebar"] {{
+        background: rgba(232, 240, 233, 0.92) !important;
+    }}
 
     /* ── Main title ── */
-    h1 { font-size: 2.4rem !important; font-weight: 800 !important; letter-spacing: -0.5px; }
+    h1 {{ font-size: 2.4rem !important; font-weight: 800 !important; letter-spacing: -0.5px; }}
 
     /* ── Section subheadings ── */
-    h2, h3 { font-weight: 700 !important; }
+    h2, h3 {{ font-weight: 700 !important; }}
 
     /* ── Primary button ── */
     div.stButton > button[kind="primary"],
-    div.stFormSubmitButton > button[kind="primary"] {
+    div.stFormSubmitButton > button[kind="primary"] {{
         background-color: #2d6a4f !important;
         color: #ffffff !important;
         border: none !important;
@@ -70,45 +73,114 @@ st.markdown(
         font-weight: 600 !important;
         padding: 0.6rem 1.2rem !important;
         transition: background-color 0.2s ease;
-    }
+    }}
     div.stButton > button[kind="primary"]:hover,
-    div.stFormSubmitButton > button[kind="primary"]:hover {
+    div.stFormSubmitButton > button[kind="primary"]:hover {{
         background-color: #1b4332 !important;
-    }
+    }}
 
     /* ── Secondary / ghost buttons ── */
-    div.stButton > button[kind="secondary"] {
+    div.stButton > button[kind="secondary"] {{
         border-radius: 8px !important;
         font-weight: 500 !important;
-    }
+    }}
 
     /* ── Input fields ── */
-    input, textarea, [data-baseweb="select"] {
+    input, textarea, [data-baseweb="select"] {{
         border-radius: 6px !important;
-    }
+    }}
 
     /* ── Bordered containers (result cards) ── */
-    [data-testid="stVerticalBlockBorderWrapper"] {
+    [data-testid="stVerticalBlockBorderWrapper"] {{
         border-radius: 10px !important;
         border-color: #c8d8c9 !important;
-    }
+    }}
 
     /* ── st.info box ── */
-    [data-testid="stNotificationContentInfo"] {
+    [data-testid="stNotificationContentInfo"] {{
         background-color: #eaf4ed !important;
         border-left-color: #2d6a4f !important;
-    }
+    }}
 
     /* ── st.error box ── */
-    [data-testid="stNotificationContentError"] {
+    [data-testid="stNotificationContentError"] {{
         border-radius: 8px !important;
-    }
+    }}
 
     /* ── Sidebar title ── */
-    [data-testid="stSidebar"] h1 { font-size: 1.4rem !important; }
+    [data-testid="stSidebar"] h1 {{ font-size: 1.4rem !important; }}
 
     /* ── Hide Streamlit footer ── */
-    footer { visibility: hidden; }
+    footer {{ visibility: hidden; }}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown(
+    f"""
+    <style>
+    /* ── Page width ── */
+    .block-container {{ max-width: 780px; padding-top: 1.8rem; padding-bottom: 2rem; }}
+
+    {_BG_CSS}
+
+    /* ── Main title ── */
+    h1 {{ font-size: 2.4rem !important; font-weight: 800 !important; letter-spacing: -0.5px; }}
+
+    /* ── Section subheadings ── */
+    h2, h3 {{ font-weight: 700 !important; }}
+
+    /* ── Primary button ── */
+    div.stButton > button[kind="primary"],
+    div.stFormSubmitButton > button[kind="primary"] {{
+        background-color: #2d6a4f !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 8px !important;
+        font-size: 1rem !important;
+        font-weight: 600 !important;
+        padding: 0.6rem 1.2rem !important;
+        transition: background-color 0.2s ease;
+    }}
+    div.stButton > button[kind="primary"]:hover,
+    div.stFormSubmitButton > button[kind="primary"]:hover {{
+        background-color: #1b4332 !important;
+    }}
+
+    /* ── Secondary / ghost buttons ── */
+    div.stButton > button[kind="secondary"] {{
+        border-radius: 8px !important;
+        font-weight: 500 !important;
+    }}
+
+    /* ── Input fields ── */
+    input, textarea, [data-baseweb="select"] {{
+        border-radius: 6px !important;
+    }}
+
+    /* ── Bordered containers (result cards) ── */
+    [data-testid="stVerticalBlockBorderWrapper"] {{
+        border-radius: 10px !important;
+        border-color: #c8d8c9 !important;
+    }}
+
+    /* ── st.info box ── */
+    [data-testid="stNotificationContentInfo"] {{
+        background-color: #eaf4ed !important;
+        border-left-color: #2d6a4f !important;
+    }}
+
+    /* ── st.error box ── */
+    [data-testid="stNotificationContentError"] {{
+        border-radius: 8px !important;
+    }}
+
+    /* ── Sidebar title ── */
+    [data-testid="stSidebar"] h1 {{ font-size: 1.4rem !important; }}
+
+    /* ── Hide Streamlit footer ── */
+    footer {{ visibility: hidden; }}
     </style>
     """,
     unsafe_allow_html=True,
