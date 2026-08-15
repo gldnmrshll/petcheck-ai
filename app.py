@@ -36,6 +36,23 @@ st.markdown(
     /* ── Page width ── */
     .block-container { max-width: 780px; padding-top: 1.8rem; padding-bottom: 2rem; }
 
+    /* ── Background image ── */
+    [data-testid="stAppViewContainer"] {
+        background-image: url("https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1920&q=80");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+    /* Semi-transparent overlay so text stays readable */
+    [data-testid="stAppViewContainer"] > div:first-child {
+        background: rgba(255, 255, 255, 0.88);
+        min-height: 100vh;
+    }
+    /* Sidebar background */
+    [data-testid="stSidebar"] {
+        background: rgba(232, 240, 233, 0.97) !important;
+    }
+
     /* ── Main title ── */
     h1 { font-size: 2.4rem !important; font-weight: 800 !important; letter-spacing: -0.5px; }
 
