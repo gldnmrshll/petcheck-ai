@@ -46,9 +46,9 @@ st.markdown(
         background-position: center;
         background-attachment: fixed;
     }}
-    /* 50% white overlay so text stays readable */
+    /* 92% white overlay so text is fully readable */
     [data-testid="stAppViewContainer"] > div:first-child {{
-        background: rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.92);
         min-height: 100vh;
     }}
     /* Sidebar */
