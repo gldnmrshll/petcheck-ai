@@ -46,10 +46,16 @@ st.markdown(
         background-position: center;
         background-attachment: fixed;
     }}
-    /* 92% white overlay so text is fully readable */
+    /* Solid white content area — fully readable */
     [data-testid="stAppViewContainer"] > div:first-child {{
         background: rgba(255, 255, 255, 0.92);
         min-height: 100vh;
+    }}
+    /* Fallback: target the main block container directly */
+    [data-testid="stMainBlockContainer"] {{
+        background: rgba(255, 255, 255, 0.95) !important;
+        border-radius: 12px;
+        padding: 2rem !important;
     }}
     /* Sidebar */
     [data-testid="stSidebar"] {{
