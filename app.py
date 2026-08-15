@@ -48,7 +48,7 @@ st.markdown(
     }}
     /* 50% white overlay so text stays readable */
     [data-testid="stAppViewContainer"] > div:first-child {{
-        background: rgba(255, 255, 255, 0.50);
+        background: rgba(255, 255, 255, 0.25);
         min-height: 100vh;
     }}
     /* Sidebar */
