@@ -307,7 +307,8 @@ with st.form("intake", border=True):
 
     col3, col4 = st.columns(2)
     # Breed list updates based on the selected species
-    breed = col3.selectbox("Breed *", BREEDS.get(species, ["German Shepard"]))
+    breed_options = ["Select a breed..."] + BREEDS.get(species, ["Mixed / Unknown"])
+    breed = col3.selectbox("Breed *", breed_options)
     age = col4.text_input("Age *", placeholder="e.g. 3 years")
 
     duration = st.text_input(
@@ -338,7 +339,7 @@ with st.form("intake", border=True):
 
 # ── Handle submission ─────────────────────────────────────────────────────────
 if submitted:
-    if not age.strip() or not symptoms.strip() or not duration.strip():
+    if not age.strip() or not symptoms.strip() or not duration.strip() or breed == "Select a breed...":
         st.warning("Please fill in all required fields (marked with *).")
     else:
         payload = {
